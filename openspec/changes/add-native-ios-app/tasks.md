@@ -3,14 +3,14 @@
 - [x] 1.1 proposal, design 및 5개 capability spec을 사용자와 검토한다
 - [ ] 1.2 최소 지원 iOS 버전과 실제 테스트 기기 범위를 확정한다
 - [ ] 1.3 최종 bundle ID와 Apple Developer Team을 확정한다
-- [ ] 1.4 TestFlight용 Supabase staging 사용 여부를 확정한다
-- [ ] 1.5 첫 내부 TestFlight에 포함할 기능 범위를 확정한다
+- [x] 1.4 TestFlight용 Supabase staging 사용 여부를 확정한다
+- [x] 1.5 첫 내부 TestFlight에 포함할 기능 범위를 확정한다
 - [x] 1.6 애플리케이션 소스 수정에 대한 명시적 구현 승인을 기록한다
 
 ## 2. SwiftUI 프로젝트 기반
 
-- [ ] 2.1 저장소의 `native-ios`에 독립 Xcode project와 app target을 생성한다
-- [ ] 2.2 unit test target과 UI test target을 추가한다
+- [x] 2.1 저장소의 `native-ios`에 독립 Xcode project와 app target을 생성한다
+- [x] 2.2 unit test target과 UI test target을 추가한다
 - [x] 2.3 App, Core 및 기능별 디렉터리와 dependency 조립 경계를 구성한다
 - [x] 2.4 Supabase Swift와 Firebase iOS SDK 의존성을 고정 버전으로 추가한다
 - [x] 2.5 환경별 공개 설정을 xcconfig 또는 생성 설정으로 주입하고 secret 제외 규칙을 추가한다
@@ -19,13 +19,13 @@
 
 ## 3. 인증과 프로필
 
-- [ ] 3.1 Supabase client와 Repository protocol 및 production/test 구현을 구성한다
-- [ ] 3.2 익명 로그인과 닉네임 2~20자 검증을 구현한다
-- [ ] 3.3 Keychain 기반 세션 복원·갱신·무효 세션 정리를 구현한다
-- [ ] 3.4 profile 조회·생성·닉네임 변경을 구현한다
-- [ ] 3.5 PhotosUI 기반 아바타 선택·업로드·교체·삭제를 구현한다
-- [ ] 3.6 로그아웃과 사용자별 local data 정리를 구현한다
-- [ ] 3.7 인증·프로필 성공, 거부, 네트워크 재시도 unit test를 작성한다
+- [x] 3.1 Supabase client와 Repository protocol 및 production/test 구현을 구성한다
+- [x] 3.2 익명 로그인과 닉네임 2~20자 검증을 구현한다
+- [x] 3.3 Keychain 기반 세션 복원·갱신·무효 세션 정리를 구현한다
+- [x] 3.4 profile 조회·생성·닉네임 변경을 구현한다
+- [x] 3.5 PhotosUI 기반 아바타 선택·업로드·교체·삭제를 구현한다
+- [x] 3.6 로그아웃과 사용자별 local data 정리를 구현한다
+- [x] 3.7 인증·프로필 성공, 거부, 네트워크 재시도 unit test를 작성한다
 
 ## 4. 채팅 데이터와 화면
 
@@ -93,14 +93,14 @@
 - [ ] 8.4 인증서, provisioning profile, App Store Connect API key와 APNs key 등록 절차를 문서화한다
 - [ ] 8.5 보호된 secret에서 signing material을 임시 keychain으로 주입하는 job을 구현한다
 - [ ] 8.6 release archive/export job과 artifact 보관을 구현한다
-- [ ] 8.7 iOS workflow가 Web workflow를 실행하거나 배포하지 않는지 검증한다
+- [x] 8.7 iOS workflow가 Web workflow를 실행하거나 배포하지 않는지 검증한다
 
 ## 9. 구현 결과 보고와 Git 승인
 
-- [ ] 9.1 구현 파일, migration, 테스트와 미해결 위험을 사용자에게 보고한다
-- [ ] 9.2 commit 및 원격 push에 대한 별도 명시적 승인을 받는다
-- [ ] 9.3 승인된 범위만 commit하고 원격 branch에 push한다
-- [ ] 9.4 원격 macOS CI build/test 결과와 signed archive 상태를 보고한다
+- [x] 9.1 구현 파일, migration, 테스트와 미해결 위험을 사용자에게 보고한다
+- [x] 9.2 commit 및 원격 push에 대한 별도 명시적 승인을 받는다
+- [x] 9.3 승인된 범위만 commit하고 원격 branch에 push한다
+- [x] 9.4 원격 macOS CI build/test 결과와 signed archive 상태를 보고한다
 
 ## 10. TestFlight 승인과 실기기 검증
 

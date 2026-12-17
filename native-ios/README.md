@@ -11,6 +11,10 @@ This directory contains the native Swift and SwiftUI MangoTalk client. It does n
 
 The project pins Supabase Swift 2.55.8 and Firebase Apple SDK 13.3.0 through Swift Package Manager.
 
+The iOS app target uses bundle ID `com.mango.mangoTalk`. Supabase Auth stores its
+installation-specific anonymous session in the iOS Keychain; it does not import the
+Flutter Web anonymous session.
+
 ## Generate the Xcode project
 
 ```sh

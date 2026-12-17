@@ -5,39 +5,48 @@ struct RootView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
-                Image(systemName: "bubble.left.and.bubble.right.fill")
-                    .font(.system(size: 52))
-                    .foregroundStyle(.orange)
-
-                Text("MangoTalk")
-                    .font(.largeTitle.bold())
-                    .accessibilityIdentifier("native-foundation-title")
-
-                content
-            }
-            .multilineTextAlignment(.center)
-            .padding(24)
-            .navigationTitle("MangoTalk")
+            content
+                .navigationTitle("MangoTalk")
+                .toolbarTitleDisplayMode(.inline)
         }
+        .alert(
+            "확인이 필요합니다",
+            isPresented: Binding(
+                get: { model.errorMessage != nil },
+                set: { if !$0 { model.dismissError() } }
+            ),
+            actions: {
+                Button("확인") { model.dismissError() }
+            },
+            message: {
+                Text(model.errorMessage ?? "알 수 없는 오류가 발생했습니다.")
+            }
+        )
     }
 
     @ViewBuilder
     private var content: some View {
         switch model.state {
-        case .ready:
-            ContentUnavailableView(
-                "네이티브 기반 준비 완료",
-                systemImage: "checkmark.seal.fill",
-                description: Text("다음 단계에서 로그인과 채팅 기능을 연결합니다.")
-            )
+        case .loading:
+            ProgressView("로그인 상태를 확인하고 있어요…")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        case .signedOut:
+            NicknameView()
+        case let .signedIn(user):
+            SignedInHomeView(user: user)
         case let .configurationRequired(message):
-            ContentUnavailableView(
-                "개발 설정 필요",
-                systemImage: "wrench.and.screwdriver.fill",
-                description: Text(message)
-            )
-            .accessibilityIdentifier("configuration-required")
+            VStack(spacing: 20) {
+                Text("MangoTalk")
+                    .font(.largeTitle.bold())
+                    .accessibilityIdentifier("native-foundation-title")
+                ContentUnavailableView(
+                    "개발 설정 필요",
+                    systemImage: "wrench.and.screwdriver.fill",
+                    description: Text(message)
+                )
+                .accessibilityIdentifier("configuration-required")
+            }
+            .padding(24)
         }
     }
 }
@@ -50,6 +59,7 @@ struct RootView: View {
                     supabaseURL: URL(string: "https://example.supabase.co")!,
                     supabasePublishableKey: "preview-key"
                 )
-            }
+            },
+            autoStart: false
         )
 }

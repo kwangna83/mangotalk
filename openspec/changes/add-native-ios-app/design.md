@@ -78,7 +78,9 @@ iOS 권한과 앱 상태 처리는 `UNUserNotificationCenter`와 UIApplication d
 
 ### 10. 초기 네이티브 도구 기준
 
-최소 배포 대상은 iOS 17, bundle ID는 기존 값인 `com.kwangna83.mangotalk`으로 시작한다. Xcode 26.2와 Swift 6을 기준으로 XcodeGen 2.49.1에서 프로젝트를 생성하고, Supabase Swift 2.55.8과 Firebase Apple SDK 13.3.0을 exact version으로 고정한다. Apple Developer Team과 실제 지원 기기 범위는 서명 archive 전에 확정한다.
+최소 배포 대상은 iOS 17, 최종 bundle ID는 `com.mango.mangoTalk`으로 사용한다. Xcode 26.2와 Swift 6을 기준으로 XcodeGen 2.49.1에서 프로젝트를 생성하고, Supabase Swift 2.55.8과 Firebase Apple SDK 13.3.0을 exact version으로 고정한다. Apple Developer Team과 실제 지원 기기 범위는 서명 archive 전에 확정한다.
+
+첫 내부 TestFlight는 기존 운영 Supabase를 사용하며 익명 로그인·세션 복원, 프로필, 텍스트 채팅, 최신 50개와 과거 메시지 조회, Realtime 수신, 이미지 업로드·캐시, background·종료 상태 알림을 포함한다. 운영 데이터와 함께 검증하므로 전용 테스트 닉네임을 사용하고, 스키마 변경은 기존 웹과 호환되는 rollback 가능한 변경으로 제한한다.
 
 ### 기능 이전 기준
 
@@ -125,6 +127,4 @@ Rollback은 기존 웹 배포에 영향을 주지 않고 TestFlight build 배포
 ## Open Questions
 
 - Apple Developer Team ID와 iOS 17 이상에서 검증할 실제 기기 범위
-- TestFlight에서 production Supabase를 사용할지 별도 staging project를 사용할지 여부
-- 첫 내부 TestFlight에 푸시와 이미지 저장까지 반드시 포함할지 여부
 - 향후 웹과 iOS 사용자 계정 연동을 위해 Sign in with Apple을 도입할지 여부
