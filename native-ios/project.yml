@@ -1,0 +1,98 @@
+name: MangoTalk
+
+options:
+  bundleIdPrefix: com.kwangna83
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: ko
+  xcodeVersion: "26.2"
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    CURRENT_PROJECT_VERSION: 1
+    DEVELOPMENT_TEAM: ""
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    MARKETING_VERSION: 1.0.0
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_VERSION: 6.0
+
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift.git
+    exactVersion: 2.55.8
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk.git
+    exactVersion: 13.3.0
+
+targets:
+  MangoTalk:
+    type: application
+    platform: iOS
+    sources:
+      - path: MangoTalk
+        excludes:
+          - Resources/GoogleService-Info.plist
+    configFiles:
+      Debug: Config/Debug.xcconfig
+      Release: Config/Release.xcconfig
+    info:
+      path: MangoTalk/Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kwangna83.mangotalk
+        PRODUCT_NAME: MangoTalk
+    dependencies:
+      - package: Supabase
+        product: Supabase
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseMessaging
+
+  MangoTalkTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MangoTalkTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kwangna83.mangotalk.tests
+    dependencies:
+      - target: MangoTalk
+
+  MangoTalkUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: MangoTalkUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kwangna83.mangotalk.uitests
+        TEST_TARGET_NAME: MangoTalk
+    dependencies:
+      - target: MangoTalk
+
+schemes:
+  MangoTalk:
+    build:
+      targets:
+        MangoTalk: all
+        MangoTalkTests: [test]
+        MangoTalkUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - name: MangoTalkTests
+          parallelizable: true
+        - name: MangoTalkUITests
+          parallelizable: false
+    archive:
+      config: Release

@@ -1,0 +1,68 @@
+name: iOS Native CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "native-ios/**"
+      - ".github/workflows/ios-native-ci.yml"
+      - "openspec/changes/add-native-ios-app/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-native-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Generate, build, and test
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+      XCODEGEN_VERSION: 2.49.1
+      XCODEGEN_COMMIT: 9a5e725b6f576216344d5d8f90e3ecab26672501
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: xcodebuild -version
+
+      - name: Install pinned XcodeGen
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none https://github.com/yonaskolb/XcodeGen.git "$RUNNER_TEMP/XcodeGen"
+          git -C "$RUNNER_TEMP/XcodeGen" checkout --detach "$XCODEGEN_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/XcodeGen" rev-parse HEAD)" = "$XCODEGEN_COMMIT"
+          make -C "$RUNNER_TEMP/XcodeGen" install PREFIX="$RUNNER_TEMP/xcodegen"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: Generate Xcode project
+        working-directory: native-ios
+        run: |
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate --spec project.yml
+
+      - name: Resolve Swift packages
+        working-directory: native-ios
+        run: |
+          xcodebuild \
+            -project MangoTalk.xcodeproj \
+            -scheme MangoTalk \
+            -resolvePackageDependencies
+
+      - name: Test native app
+        working-directory: native-ios
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project MangoTalk.xcodeproj \
+            -scheme MangoTalk \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' \
+            -derivedDataPath "$RUNNER_TEMP/MangoTalkDerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            test
