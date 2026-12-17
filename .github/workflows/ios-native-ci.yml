@@ -23,11 +23,11 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
       XCODEGEN_VERSION: 2.49.1
-      XCODEGEN_COMMIT: 9a5e725b6f576216344d5d8f90e3ecab26672501
+      XCODEGEN_SHA256: 85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b
 
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Show toolchain
         run: xcodebuild -version
@@ -36,10 +36,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git clone --filter=blob:none https://github.com/yonaskolb/XcodeGen.git "$RUNNER_TEMP/XcodeGen"
-          git -C "$RUNNER_TEMP/XcodeGen" checkout --detach "$XCODEGEN_COMMIT"
-          test "$(git -C "$RUNNER_TEMP/XcodeGen" rev-parse HEAD)" = "$XCODEGEN_COMMIT"
-          make -C "$RUNNER_TEMP/XcodeGen" install PREFIX="$RUNNER_TEMP/xcodegen"
+          curl \
+            --fail \
+            --location \
+            --retry 3 \
+            --output "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+          echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 --check
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          test -x "$RUNNER_TEMP/xcodegen/bin/xcodegen"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" --version | grep --fixed-strings "$XCODEGEN_VERSION"
           echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
 
       - name: Generate Xcode project
